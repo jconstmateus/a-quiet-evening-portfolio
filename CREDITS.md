@@ -51,7 +51,7 @@ Licenses: [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/) and [CC0](ht
 
 ## AI assistance
 
-Claude (Anthropic) was used to discuss the concept, explain Three.js concepts, review my code and help debug, inspect the glb models, and proofread the texts.
+Claude (Anthropic) was used to explain Three.js concepts, review my code and help debug, inspect the glb models, and proofread the texts.
 
 ## My own work
 
