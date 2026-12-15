@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Estrutura da pagina HTML -->
+<html lang="pt">
+
+<head>
+<meta charset="utf-8">
+<title>A Quiet Evening</title>
+<link rel="icon" href="assets/crescent-moon.png"> <!-- Icone: "Crescent moon" por kmg design (Flaticon) -->
+<!-- CSS da pagina: sem margem, ocupa o ecra todo, sem barras de scroll -->
+<style>
+  /* LETRAS carregadas da pasta assets/font (funciona offline) */
+  @font-face {                                   /* letreiros da entrada */
+    font-family: 'Fuzzy Bubbles';
+    src: url('assets/font/FuzzyBubbles-Regular.ttf');
+  }
+  @font-face {                                   /* texto da aba (um ficheiro com todos os pesos) */
+    font-family: 'Nunito';
+    src: url('assets/font/Nunito-VariableFont_wght.ttf');
+    font-weight: 200 1000;
+  }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2a1a33; }
+  body { cursor: url('assets/cursor/default_cursor.png') 0 0, auto; }   /* cursor normal desde o inicio */
+  canvas { display: block; }
+
+  /* ABA dos projetos: a direita */
+  #aba {
+    position: fixed; top: 0; right: 0;
+    width: 700px; height: 100%; box-sizing: border-box; padding: 40px 28px;
+    background: rgba(30, 18, 40, 0.6);          /* roxo escuro a 60% */
+    backdrop-filter: blur(6px);                   /* desfoca o que esta por tras */
+    color: #f3e9f7; font-family: 'Nunito', sans-serif; font-size: 17px; cursor: auto;
+    transform: translateX(100%);                 /* escondida esta 100% a direita */
+    transition: transform 0.4s ease;             /* desliza a abrir/fechar */
+    overflow-y: auto;                            
+    line-height: 1.5;
+  }
+
+  /* TEXTO da aba */
+  #aba-titulo {
+    font-family: 'Nunito', sans-serif; font-weight: 700;   /* mesma letra do texto, a negrito */
+    font-size: 28px; color: #d9b86c;        
+    margin: 0 0 16px;
+  }
+  #aba-texto { white-space: pre-line; margin: 0; opacity: 0.9; }  
+
+  #aba b {                                      
+    display: inline-block; margin-top: 10px;
+    color: #d9b86c; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  }
+  #aba strong {                                  /* nome de cada projeto quando ha dois na mesma aba */
+    display: inline-block; margin-top: 18px;
+    font-size: 21px; color: #d9b86c;
+  }
+  #aba a {                                       /* link como botao */
+    display: inline-block; margin-top: 12px; padding: 6px 16px;
+    border: 1px solid #d9b86c; border-radius: 20px;
+    color: #d9b86c; text-decoration: none;
+  }
+  #aba a:hover { background: #d9b86c; color: #2a1a33; }
+  #aba img { width: 50%; border-radius: 8px; }   /* imagem do projeto: metade da largura da aba */
+
+  #aba.aberta { transform: translateX(0); }
+
+  #aba-fechar {
+  position: absolute; top: 12px; right: 16px;   /* canto de cima a direita */
+  background: none; border: none;               
+  color: inherit;                               /* mesma cor do texto da aba */
+  font-size: 28px;                              /* × grande, facil de clicar */
+  cursor: pointer;                             
+}
+
+</style>
+</head>
+
+<body>
+  
+<!-- Aba dos projetos (preenchida pelo main.js quando se clica num objeto) -->
+<div id="aba">
+  <button id="aba-fechar">×</button>
+  <h2 id="aba-titulo"></h2>
+  <p id="aba-texto"></p>
+</div>
+
+<!-- Cria os aliases para os imports (o GLTFLoader procura o nome "three") -->
+<script type="importmap">
+{ "imports": {
+    "three": "./lib/three.module.js",
+    "three/addons/": "./lib/addons/"
+} }
+</script>
+
+<!-- Carrega o codigo da cena (main.js), que cria o canvas -->
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
